@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yash Tomar — AI Engineer & Data Scientist</title>
+<meta name="description" content="Yash Tomar builds ML systems that ship: multimodal RAG, recommendation engines for 20M users, and on-device SLMs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F6F3;
+    --surface:#FFFFFF;
+    --ink:#101915;
+    --muted:#5A6660;
+    --accent:#0E6B4E;
+    --accent-soft:#E3EFE9;
+    --signal:#C77F02;
+    --line:#DDE3DE;
+    --radius:14px;
+    --max:1080px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:#fff}
+  a{color:var(--accent);text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,246,243,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--max);margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .nav-name{font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:500;color:var(--ink);letter-spacing:.02em}
+  .nav-name span{color:var(--accent)}
+  .nav-links{display:flex;gap:22px;flex-wrap:wrap}
+  .nav-links a{font-size:.85rem;font-weight:500;color:var(--muted);transition:color .15s}
+  .nav-links a:hover{color:var(--accent)}
+
+  /* ---------- hero ---------- */
+  header{position:relative;overflow:hidden;padding:84px 0 64px;border-bottom:1px solid var(--line)}
+  .hero-pulse{
+    position:absolute;inset:auto 0 0 0;height:120px;width:100%;
+    opacity:.5;pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.06em;
+    color:var(--accent);margin-bottom:18px;
+  }
+  h1{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:clamp(2.4rem,6vw,4.2rem);
+    line-height:1.04;font-weight:700;letter-spacing:-.02em;
+    max-width:820px;
+  }
+  h1 em{font-style:normal;color:var(--accent)}
+  .hero-sub{
+    margin-top:22px;max-width:640px;color:var(--muted);font-size:1.05rem;
+  }
+  .hero-links{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 20px;border-radius:999px;font-size:.9rem;font-weight:600;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    transition:transform .15s, border-color .15s;
+  }
+  .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+  .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+
+  /* telemetry strip — the signature */
+  .telemetry{
+    margin-top:56px;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--surface);overflow:hidden;
+  }
+  .tel-cell{padding:20px 22px;border-right:1px solid var(--line)}
+  .tel-cell:last-child{border-right:none}
+  .tel-label{
+    font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .tel-label::before{content:"▸ ";color:var(--signal)}
+  .tel-value{
+    font-family:'Bricolage Grotesque',sans-serif;font-size:1.7rem;font-weight:600;
+    margin-top:6px;letter-spacing:-.01em;
+  }
+  .tel-unit{font-size:.9rem;color:var(--muted);font-weight:400}
+
+  /* ---------- sections ---------- */
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  .sec-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--accent);
+    letter-spacing:.06em;margin-bottom:10px;
+  }
+  h2{
+    font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.6rem,3.4vw,2.2rem);
+    font-weight:700;letter-spacing:-.015em;margin-bottom:36px;
+  }
+
+  /* experience */
+  .role{
+    display:grid;grid-template-columns:190px 1fr;gap:28px;
+    padding:30px 0;border-top:1px solid var(--line);
+  }
+  .role:first-of-type{border-top:none;padding-top:0}
+  .role-when{
+    font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--muted);
+    padding-top:5px;
+  }
+  .role h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.2rem;font-weight:600}
+  .role .org{color:var(--muted);font-size:.92rem;margin-top:2px}
+  .role ul{margin-top:14px;list-style:none;display:grid;gap:10px}
+  .role li{padding-left:20px;position:relative;color:#2C3833;font-size:.95rem}
+  .role li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+  .chiprow{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    font-family:'IBM Plex Mono',monospace;font-size:.7rem;
+    background:var(--accent-soft);color:var(--accent);
+    padding:4px 10px;border-radius:6px;
+  }
+  .chip.hot{background:#FBF1DC;color:var(--signal)}
+
+  /* projects */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;gap:12px;
+    transition:transform .15s, border-color .15s;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .card h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem;font-weight:600}
+  .card p{color:var(--muted);font-size:.92rem;flex:1}
+  .card .stat{
+    font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--accent);
+  }
+
+  /* skills */
+  .skill-group{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:18px 0;border-top:1px solid var(--line)}
+  .skill-group:first-of-type{border-top:none;padding-top:0}
+  .skill-group h3{font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:4px;font-weight:500}
+  .skill-list{display:flex;flex-wrap:wrap;gap:8px}
+  .skill{
+    font-size:.85rem;font-weight:500;background:var(--surface);
+    border:1px solid var(--line);border-radius:8px;padding:6px 12px;
+  }
+
+  /* education + achievements */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .edu .card h3{font-size:1.05rem}
+  .edu .meta{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--muted)}
+  .ach{list-style:none;display:grid;gap:14px;max-width:760px}
+  .ach li{padding-left:26px;position:relative;color:#2C3833}
+  .ach li::before{content:"★";position:absolute;left:0;color:var(--signal);font-size:.85rem;top:3px}
+
+  /* footer */
+  footer{padding:64px 0 48px}
+  footer h2{margin-bottom:14px}
+  .foot-sub{color:var(--muted);max-width:560px;margin-bottom:28px}
+  .foot-meta{
+    margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--muted);
+  }
+
+  @media (max-width:720px){
+    .role,.skill-group{grid-template-columns:1fr;gap:8px}
+    .edu{grid-template-columns:1fr}
+    header{padding:56px 0 48px}
+    .nav-links{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn,.card{transition:none}
+    .hero-pulse *{animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-name">yash.tomar <span>~/ml</span></div>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">// AI Engineer · Data Scientist · Wittman, MD</div>
+    <h1>I build ML systems that <em>ship</em> — from multimodal RAG to on-device SLMs.</h1>
+    <p class="hero-sub">
+      Five years turning messy data into production systems: recommendation engines serving
+      20&nbsp;million users, crisis-detection pipelines, and distilled language models that run
+      on a laptop. Currently an AI Engineer at Artis International Magi.
+    </p>
+    <div class="hero-links">
+      <a class="btn primary" href="mailto:ytomar2@asu.edu">Email me</a>
+      <a class="btn" href="https://github.com/YOUR_GITHUB_USERNAME">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/YOUR_LINKEDIN">LinkedIn</a>
+    </div>
+
+    <!-- signature: telemetry readout of real outcomes -->
+    <div class="telemetry" aria-label="Career metrics">
+      <div class="tel-cell">
+        <div class="tel-label">users served</div>
+        <div class="tel-value">20M<span class="tel-unit"> rec. system</span></div>
+      </div>
+      <div class="tel-cell">
+        <div class="tel-label">engagement lift</div>
+        <div class="tel-value">+18%<span class="tel-unit"> at Groww</span></div>
+      </div>
+      <div class="tel-cell">
+        <div class="tel-label">crisis response</div>
+        <div class="tel-value">5d → 2d<span class="tel-unit"> resolution</span></div>
+      </div>
+      <div class="tel-cell">
+        <div class="tel-label">on-device SLM</div>
+        <div class="tel-value">&lt;5s<span class="tel-unit"> @ &lt;50% RAM</span></div>
+      </div>
+    </div>
+  </div>
+  <svg class="hero-pulse" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,80 L120,80 L150,40 L180,100 L210,80 L400,80 L430,55 L460,95 L490,80 L700,80 L730,30 L760,105 L790,80 L1000,80 L1030,60 L1060,92 L1090,80 L1200,80"
+      fill="none" stroke="#0E6B4E" stroke-width="1.5" opacity="0.35"/>
+  </svg>
+</header>
+
+<main>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-tag">[ 01 · experience ]</div>
+    <h2>Where I've worked</h2>
+
+    <div class="role">
+      <div class="role-when">May 2024 — Present</div>
+      <div>
+        <h3>AI Engineer</h3>
+        <div class="org">Artis International Magi, LLC · Saint Michaels, MD</div>
+        <ul>
+          <li>Built a multimodal RAG pipeline with image embeddings — full flow from vector DB to embedding conversion — enabling automated multimedia retrieval over Twitter data and lifting engagement by 10%.</li>
+          <li>Developed automated SQL reporting pipelines over millions of rows, extracting narratives, sentiment, and faction insights; cut manual analysis by 40% and doubled reporting speed.</li>
+          <li>Built a crisis-event reporting system using GPT-assisted labeling and knowledge distillation to fine-tune DeBERTa — automated detection and summaries cut crisis resolution from 5 days to 2.</li>
+          <li>Distilled a small language model for Dell's telemetry-based autoheal: runs fully on a Latitude 5410 at under 50% RAM and returns diagnoses in under 5 seconds.</li>
+        </ul>
+        <div class="chiprow">
+          <span class="chip">RAG</span><span class="chip">Vector DBs</span><span class="chip">DeBERTa</span><span class="chip hot">SLM distillation</span><span class="chip hot">Edge inference</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="role-when">Apr 2022 — Jul 2023</div>
+      <div>
+        <h3>Data Scientist II</h3>
+        <div class="org">Groww · Bangalore, India</div>
+        <ul>
+          <li>Deployed a collaborative-filtering news recommendation system for 20 million users, driving an 18% increase in engagement and organic gains in retention.</li>
+          <li>Ran A/B tests with hypothesis and chi-squared validation on stock-investment user segments to guide strategy and improve order rates.</li>
+          <li>Led A/B testing on the stock product page, then engineered a stock recommendation system that boosted orders by 6%.</li>
+        </ul>
+        <div class="chiprow">
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Tableau</span><span class="chip">A/B testing</span><span class="chip">RecSys</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="role-when">Oct 2020 — Mar 2022</div>
+      <div>
+        <h3>Data Scientist I</h3>
+        <div class="org">LimeRoad.com · Gurugram, India</div>
+        <ul>
+          <li>Built predictive supply-management models — a sales-rate regression model delivered daily savings of ₹1 million and improved product availability.</li>
+          <li>Automated funnel dashboards in Tableau with alerting on 5% metric drops, for always-on monitoring.</li>
+          <li>Deployed price-comparison scrapers and an internal JavaScript tool for cross-platform pricing — automating work equivalent to a two-person team.</li>
+        </ul>
+        <div class="chiprow">
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Tableau</span><span class="chip">JavaScript</span><span class="chip">Regression</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-tag">[ 02 · projects ]</div>
+    <h2>Selected work</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>SLM Autoheal for Dell</h3>
+        <p>Distilled a small language model that diagnoses and self-heals device issues from telemetry data — running entirely on a Dell Latitude 5410, capped below 50% RAM, with answers in under 5 seconds. No cloud round-trip.</p>
+        <div class="stat">&lt;50% RAM · &lt;5s latency · on-device</div>
+      </div>
+      <div class="card">
+        <h3>Agentic Multimodal QA Framework</h3>
+        <p>An agentic framework that decomposes complex text–table–image questions across specialized agents, with cross-referencing and reasoning agents to synthesize answers. Evaluated on 1,050 multimodal examples via the Gemini API. Advised by Dr. Vivek Gupta.</p>
+        <div class="stat">49.2% accuracy · +11% over baseline</div>
+      </div>
+      <div class="card">
+        <h3>Cloud Face Recognition on AWS</h3>
+        <p>A scalable multi-tier face recognition service built on AWS IaaS and Flask, with custom autoscaling and S3/SQS-based queue management to absorb high volumes of concurrent requests. Advised by Dr. Yuli Deng.</p>
+        <div class="stat">custom autoscaling · S3 + SQS pipeline</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-tag">[ 03 · skills ]</div>
+    <h2>Toolbox</h2>
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <div class="skill-list">
+        <span class="skill">Python</span><span class="skill">SQL</span><span class="skill">Java</span><span class="skill">CUDA</span><span class="skill">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>ML / AI</h3>
+      <div class="skill-list">
+        <span class="skill">PyTorch</span><span class="skill">TensorFlow</span><span class="skill">Keras</span><span class="skill">scikit-learn</span><span class="skill">OpenCV</span><span class="skill">NumPy</span><span class="skill">LLM fine-tuning</span><span class="skill">RAG</span><span class="skill">Model distillation</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Cloud & Tools</h3>
+      <div class="skill-list">
+        <span class="skill">AWS</span><span class="skill">GCP</span><span class="skill">Azure</span><span class="skill">Docker</span><span class="skill">FastAPI</span><span class="skill">Redshift</span><span class="skill">BigQuery</span><span class="skill">MySQL</span><span class="skill">Tableau</span><span class="skill">Git</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-tag">[ 04 · education ]</div>
+    <h2>Education</h2>
+    <div class="edu">
+      <div class="card">
+        <div class="meta">2023 — 2025 · Tempe, AZ</div>
+        <h3>M.S. Computer Science — Arizona State University</h3>
+        <p>GPA 4.0 · Pattern Recognition, Generative AI, Data Mining, NLP, Cloud Computing</p>
+      </div>
+      <div class="card">
+        <div class="meta">2016 — 2020 · New Delhi, India</div>
+        <h3>B.Tech CS, Minor in Economics — IIIT Delhi</h3>
+        <p>GPA 3.71/4, with Honors · Advanced Data Structures, ML, Computer Vision, Information Retrieval</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements" style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-tag">[ 05 · achievements ]</div>
+    <h2>Recognition</h2>
+    <ul class="ach">
+      <li>Fundamental Award at LimeRoad for exemplary performance — one of 6 recipients across the organization.</li>
+      <li>Invited to the Dean's Dinner for graduating with Honors — 12 students selected from a batch of 250.</li>
+      <li>National Talent Search Examination (NTSE) scholar — awarded to 720 of 100,000+ applicants across India.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="sec-tag">[ 06 · contact ]</div>
+    <h2>Let's build something.</h2>
+    <p class="foot-sub">Open to conversations about applied ML, on-device models, and data science roles. The fastest way to reach me is email.</p>
+    <div class="hero-links">
+      <a class="btn primary" href="mailto:ytomar2@asu.edu">ytomar2@asu.edu</a>
+      <a class="btn" href="https://github.com/YOUR_GITHUB_USERNAME">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/YOUR_LINKEDIN">LinkedIn</a>
+    </div>
+    <div class="foot-meta">
+      <span>© 2026 Yash Tomar</span>
+      <span>built with plain HTML/CSS · hosted on GitHub Pages</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
